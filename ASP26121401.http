@@ -1,0 +1,57 @@
+@ASP26121401_HostAddress = http://localhost:5105
+
+@id = 7;
+@newId = 25;
+
+
+### Összes játék, cím szerint rendezve – várt: 200
+GET {{ASP26121401_HostAddress}}/api/boardgames
+Accept: application/json
+### Egy játék – várt: 200
+GET {{ASP26121401_HostAddress}}/api/boardgames/{{id}}
+Accept: application/json
+### Nem létező játék – várt: 404
+GET {{ASP26121401_HostAddress}}/api/boardgames/9999
+Accept: application/json
+### Nem szám az azonosító – várt: 404 (a {id:int} miatt nincs ilyen útvonal)
+GET {{ASP26121401_HostAddress}}/api/boardgames/abc
+Accept: application/json
+### Szorgalmi: kölcsönözhető játékok 2 főre – várt: 200, 15 játék (a 24 soros kiinduló adatbázison)
+GET {{ASP26121401_HostAddress}}/api/boardgames/players/2
+Accept: application/json
+### Szorgalmi: nem szám a létszám – várt: 404
+GET {{ASP26121401_HostAddress}}/api/boardgames/players/sok
+Accept: application/json
+### Új játék – várt: 201, Location fejléc, "isAvailable": true
+POST {{ASP26121401_HostAddress}}/api/boardgames
+Content-Type: application/json
+{
+"title": "Erdei kalandtúra",
+"publisher": "Kockavár Kiadó",
+"minPlayers": 2,
+"maxPlayers": 6,
+"playingTime": 35,
+"minAge": 7
+}
+### Új játék id-val – várt: 201, az id-t figyelmen kívül hagyja (nem 500!)
+POST {{ASP26121401_HostAddress}}/api/boardgames
+Content-Type: application/json
+{
+"id": 5,
+"title": "Szélmalmok völgye",
+"publisher": "Pipacs Games",
+"minPlayers": 2,
+"maxPlayers": 4,
+"playingTime": 45,
+"minAge": 10
+}
+### Új játék cím nélkül – várt: 400, "A cím megadása kötelező."
+POST {{ASP26121401_HostAddress}}/api/boardgames
+Content-Type: application/json
+{
+"publisher": "Kockavár Kiadó",
+"minPlayers": 2,
+"maxPlayers": 4,
+"playingTime": 30,
+"minAge": 8
+}
